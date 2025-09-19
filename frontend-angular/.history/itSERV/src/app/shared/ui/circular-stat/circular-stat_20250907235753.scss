@@ -1,0 +1,48 @@
+.stat-card {
+  width: var(--cardWidth);
+  background: var(--cardBg);
+  border-radius: var(--cardRadius);
+  padding: var(--cardPadding);
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  border: 1px solid #eee;
+}
+
+.stat-title {
+  font-size: 13px;
+  color: #111827;      /* near-black */
+  font-weight: 600;
+  margin: 4px 4px 10px;
+}
+
+.wrap {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  margin-inline: auto; /* center the circle in the card */
+}
+
+.svg { display: block; }
+.progress { transition: stroke-dashoffset .6s ease; }
+
+.center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 8px;
+  text-align: center; pointer-events: none;
+}
+
+.value {
+  font-size: var(--valueSize, 32px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--valueColor, #fff);
+  margin: 0;
+}
+
+.label {
+  font-size: var(--labelSize, 12px);
+  line-height: 1.1;
+  color: var(--labelColor, #fff);
+  margin: 0;
+  opacity: .95;
+}

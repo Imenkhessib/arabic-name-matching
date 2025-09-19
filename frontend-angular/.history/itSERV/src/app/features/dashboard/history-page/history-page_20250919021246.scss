@@ -1,0 +1,30 @@
+.page { padding: 2rem clamp(1rem, 4vw, 3rem); }
+.heading { margin-bottom: 1rem; }
+.heading h2 { font-size: 1.25rem; color:#051c2f; margin: 0; }
+.heading .meta { color:#6b7280; font-size:.9rem; margin-top:.25rem; }
+
+.table { display:grid; gap:8px; }
+.thead, .row {
+  display:grid;
+  grid-template-columns: 1.3fr 1.3fr .6fr 1fr 32px;
+  align-items:center;
+}
+.thead { color:#6b7280; font-weight:600; font-size:.9rem; }
+.row {
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:.75rem .9rem;
+}
+
+.cell.name, .cell.match { direction: rtl; }
+
+.badge { padding:.2rem .5rem; border-radius:999px; font-size:.75rem; font-weight:600; }
+.badge.ocr { background:#fff7ed; color:#c2410c; }
+.badge.typo { background:#fef2f2; color:#b91c1c; }
+.badge.translit { background:#eef2ff; color:#3730a3; }
+.badge.none { background:#f3f4f6; color:#6b7280; }
+
+.cell.score { display:flex; align-items:center; gap:.5rem; }
+.bar { flex:1; height:6px; background:#eef2ff; border-radius:999px; overflow:hidden; }
+.fill { height:100%; background:#4f46e5; }

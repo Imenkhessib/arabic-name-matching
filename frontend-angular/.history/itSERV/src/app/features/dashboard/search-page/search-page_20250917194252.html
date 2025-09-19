@@ -1,0 +1,35 @@
+
+
+<section class="page">
+  <!-- Heading -->
+  <div class="heading">
+    <h2>Entrez le nom</h2>
+  </div>
+
+  <!-- Search row -->
+  <form class="search" [formGroup]="form" (ngSubmit)="onSearch()">
+    <div class="input-wrap">
+      <i class="icon-search" aria-hidden="true"></i>
+      <input
+        class="input"
+        type="text"
+        formControlName="q"
+        placeholder="Ex :  ايمان خصيب" />
+    </div>
+
+    <button type="submit" class="btn">
+      <span>Rechercher</span>
+    </button>
+  </form>
+
+  <!-- Toggle row -->
+  <div class="toggle-row">
+    <label class="switch">
+      <input type="checkbox" formControlName="translit" (change)="onToggleTranslit()" />
+      <span class="slider"></span>
+    </label>
+    <span class="toggle-text">
+      Activer la Translittération&nbsp;&nbsp;🇫🇷 → 🇹🇳
+    </span>
+  </div>
+</section>

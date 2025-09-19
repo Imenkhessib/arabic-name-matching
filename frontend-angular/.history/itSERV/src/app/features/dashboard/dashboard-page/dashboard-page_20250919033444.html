@@ -1,0 +1,35 @@
+<!-- Total correspondances (counts up & arc sweeps to 100%) -->
+<app-circular-stat
+  title="Total correspondances"
+  [value]="summary?.totalMatches30d ?? 0"
+  label="depuis 30j"
+  color="#4f46e5"
+  arcColor="#4f46e5"
+  [percent]="100"
+  [animate]="true"
+  [animationMs]="1200">
+</app-circular-stat>
+
+<!-- Taux de précision -->
+<app-circular-stat
+  title="Taux de précision"
+  [value]="Math.round((summary?.avgAccuracy ?? 0) * 100)"
+  label="moyenne"
+  color="#10b981"
+  arcColor="#10b981"
+  [percent]="(summary?.avgAccuracy ?? 0) * 100"
+  [animate]="true"
+  [animationMs]="1200">
+</app-circular-stat>
+
+<!-- Corrections manuelles -->
+<app-circular-stat
+  title="Corrections manuelles"
+  [value]="Math.round((summary?.manualCorrectionsRate ?? 0) * 100)"
+  label="des cas"
+  color="#f59e0b"
+  arcColor="#f59e0b"
+  [percent]="(summary?.manualCorrectionsRate ?? 0) * 100"
+  [animate]="true"
+  [animationMs]="1200">
+</app-circular-stat>

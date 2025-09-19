@@ -1,0 +1,36 @@
+<header class="header">
+  <div class="left">
+    <img src="assets/images/itSERVE.png" alt="itSERV" class="logo" />
+
+  <span class="title">
+  <img [src]="pageIcon" [alt]="pageTitle" class="title-icon" />
+  <span class="title-text">{{ pageTitle }}</span>
+
+  <!-- Only show flags on recherche -->
+  <ng-container *ngIf="showFlags">
+    <img src="assets/flags/fr.png" alt="FR" class="flag" />
+    <img src="assets/flags/tn.png" alt="TN" class="flag" />
+  </ng-container>
+</span>
+
+
+  <div class="right">
+    <div class="search">
+      <span class="material-symbols-rounded">search</span>
+      <input type="text" placeholder="Type here..." aria-label="Search" />
+    </div>
+
+    <button class="icon-btn sign-in" type="button">
+      <span class="material-symbols-rounded">person</span>
+      <span>Sign In</span>
+    </button>
+
+    <button class="icon-btn" type="button" aria-label="Settings">
+      <span class="material-symbols-rounded">settings</span>
+    </button>
+
+    <button class="icon-btn" type="button" aria-label="Notifications">
+      <span class="material-symbols-rounded">notifications</span>
+    </button>
+  </div>
+</header>

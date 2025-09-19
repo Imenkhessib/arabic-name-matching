@@ -1,0 +1,46 @@
+<div class="stat-card"
+     [style.--cardWidth.px]="cardWidth"
+     [style.--cardBg]="cardBg"
+     [style.--cardPadding.px]="cardPadding"
+     [style.--cardRadius.px]="cardRadius">
+
+  <div class="stat-title">{{ title }}</div>
+
+  <div class="circle wrap" [style.--size.px]="size" [style.--bg]="color">
+    <svg class="svg" [attr.width]="size" [attr.height]="size" [attr.viewBox]="'0 0 ' + size + ' ' + size" aria-hidden="true">
+      <!-- Solid disc -->
+      <circle [attr.cx]="size/2" [attr.cy]="size/2" [attr.r]="discRadius()" [attr.fill]="color" />
+
+      <!-- Rotate so arc starts at 12 o'clock -->
+      <g [attr.transform]="'rotate(-90 ' + size/2 + ' ' + size/2 + ')'">
+        @if (showArcTrack) {
+          <circle
+            [attr.cx]="size/2" [attr.cy]="size/2" [attr.r]="arcRadius()"
+            [attr.stroke-width]="arcWidth"
+            [attr.stroke-dasharray]="dashArray()"
+            [attr.stroke]="arcTrackColor"
+            fill="none" stroke-linecap="round" />
+        }
+
+        <!-- Progress arc -->
+        <circle
+          [attr.cx]="size/2" [attr.cy]="size/2" [attr.r]="arcRadius()"
+          [attr.stroke-width]="arcWidth"
+          [attr.stroke-dasharray]="dashArray()"
+          [attr.stroke-dashoffset]="dashOffset()"
+          [attr.stroke]="arcColor"
+          fill="none" stroke-linecap="round" class="progress" />
+      </g>
+    </svg>
+
+    <!-- Center content -->
+    <div class="center"
+         [style.--valueSize.px]="valueFontSize"
+         [style.--labelSize.px]="labelFontSize"
+         [style.--valueColor]="valueColor"
+         [style.--labelColor]="labelColor">
+      <div class="value">{{ value }}</div>
+      @if (label) { <div class="label">{{ label }}</div> }
+    </div>
+  </div>
+</div>

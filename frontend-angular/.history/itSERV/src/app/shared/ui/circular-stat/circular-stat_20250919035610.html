@@ -1,0 +1,39 @@
+<div class="card"
+     [style.width.px]="cardWidth"
+     [style.background]="cardBg"
+     [style.borderRadius.px]="cardRadius">
+  <div class="title">{{ title }}</div>
+
+  <div class="disc" [style.width.px]="size" [style.height.px]="size">
+    <svg [attr.width]="size" [attr.height]="size">
+      <!-- track (optional) -->
+      <circle *ngIf="showArcTrack"
+              [attr.cx]="size/2" [attr.cy]="size/2" [attr.r]="arcRadius()"
+              [attr.stroke-width]="arcWidth"
+              [attr.stroke]="arcTrackColor"
+              fill="none"
+              [attr.stroke-dasharray]="dashArray()"
+              [attr.transform]="'rotate(-90 ' + size/2 + ' ' + size/2 + ')'"></circle>
+
+      <!-- animated arc -->
+      <circle
+        [attr.cx]="size/2" [attr.cy]="size/2" [attr.r]="arcRadius()"
+        [attr.stroke-width]="arcWidth"
+        [attr.stroke]="arcColor"
+        fill="none"
+        [attr.stroke-dasharray]="dashArray()"
+        [attr.stroke-dashoffset]="dashOffset()"
+        [attr.transform]="'rotate(-90 ' + size/2 + ' ' + size/2 + ')'">
+      </circle>
+    </svg>
+
+    <div class="center" [style.background]="color">
+      <div class="val" [style.fontSize.px]="valueFontSize" [style.color]="valueColor">
+        {{ displayValue }}
+      </div>
+      <div class="lbl" [style.fontSize.px]="labelFontSize" [style.color]="labelColor">
+        {{ label }}
+      </div>
+    </div>
+  </div>
+</div>

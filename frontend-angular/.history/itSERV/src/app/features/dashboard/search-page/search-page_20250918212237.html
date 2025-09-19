@@ -1,0 +1,71 @@
+<section class="page">
+  <!-- Heading -->
+  <div class="heading">
+    <h2>Entrez le nom</h2>
+  </div>
+
+  <!-- Search row -->
+  <form class="search" [formGroup]="form" (ngSubmit)="onSearch()">
+    <div class="input-wrap">
+      <i class="icon-search" aria-hidden="true"></i>
+      <input
+        class="input"
+        type="text"
+        formControlName="q"
+        placeholder="Ex :  ايمان خصيب" />
+    </div>
+
+    <button type="submit" class="btn">
+      <span>Rechercher</span>
+    </button>
+  </form>
+
+  <!-- 🔎 Transliteration preview -->
+  <div *ngIf="preview && !loading" class="preview mt">
+    <span>Suggestion&nbsp;:</span>
+    <code>{{ preview }}</code>
+    <button type="button" class="btn-small" (click)="usePreview()">Utiliser</button>
+  </div>
+
+  <!-- Toggle row -->
+  <div class="toggle-row">
+    <label class="switch">
+      <input type="checkbox" formControlName="translit" (change)="onToggleTranslit()" />
+      <span class="slider"></span>
+    </label>
+    <span class="toggle-text">
+      Activer la Translittération&nbsp;&nbsp;🇫🇷 → 🇹🇳
+    </span>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="muted mt">Recherche en cours…</div>
+
+  <!-- Results list -->
+  <div *ngIf="!loading">
+    <div *ngIf="results.length; else noResults" class="results">
+
+      <!-- One card per result -->
+      <div class="result" *ngFor="let r of results; let i = index" [class.active]="i === 0">
+        <div class="left">
+          <div class="name">{{ r.name }}</div>
+        </div>
+
+        <div class="right">
+          <!-- show score if you have it -->
+          <span class="score" *ngIf="r.score !== undefined">
+            {{ (r.score > 1 ? r.score : (r.score * 100)) | number:'1.0-0' }}%
+          </span>
+
+          <button type="button" class="approve" (click)="approve(r)">Approuver</button>
+          <button type="button" class="chevron" aria-label="Options">▾</button>
+        </div>
+      </div>
+
+    </div>
+
+    <ng-template #noResults>
+      <div class="muted mt">Aucun résultat.</div>
+    </ng-template>
+  </div>
+</section>

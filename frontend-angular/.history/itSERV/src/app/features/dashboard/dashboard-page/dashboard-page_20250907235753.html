@@ -1,0 +1,25 @@
+<div class="cards">
+  @for (card of statCards; track card) {
+    <app-circular-stat
+      [title]="card.title"
+      [cardWidth]="card.cardWidth"
+      [cardBg]="card.cardBg"
+      [size]="card.size"
+      [color]="card.color"
+      [percent]="card.percent"
+      [arcWidth]="card.arcWidth"
+      [arcGapDeg]="card.arcGapDeg"
+      [arcOffset]="card.arcOffset"
+      [arcColor]="card.arcColor"
+      [showArcTrack]="card.showArcTrack"
+      [value]="card.value"
+      [label]="card.label"
+      [valueFontSize]="card.valueFontSize"
+      [labelFontSize]="card.labelFontSize"
+    >
+    </app-circular-stat>
+  }
+</div>
+
+<!-- 90% width divider -->
+<div class="section-divider"></div>

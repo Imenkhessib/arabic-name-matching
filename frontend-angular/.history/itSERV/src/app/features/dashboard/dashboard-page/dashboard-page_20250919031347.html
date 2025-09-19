@@ -1,0 +1,23 @@
+<!-- total correspondances -->
+<app-circular-stat
+  title="Total correspondances"
+  [value]="(s.totalMatches30d | number:'1.0-0') ?? ''"
+  label="depuis 30j"
+  ...>
+</app-circular-stat>
+
+<!-- taux de précision -->
+<app-circular-stat
+  title="Taux de précision"
+  [value]="(s.avgAccuracy | percent:'1.0-0') ?? ''"
+  label="moyenne"
+  ...>
+</app-circular-stat>
+
+<!-- corrections manuelles -->
+<app-circular-stat
+  title="Corrections manuelles"
+  [value]="(s.manualCorrectionsRatio | percent:'1.0-0') ?? ''"
+  label="des cas"
+  ...>
+</app-circular-stat>

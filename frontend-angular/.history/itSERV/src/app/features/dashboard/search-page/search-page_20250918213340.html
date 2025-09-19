@@ -1,0 +1,32 @@
+<form class="search" [formGroup]="form" (ngSubmit)="onSearch()">
+  <div class="input-wrap">
+    <i class="icon-search" aria-hidden="true"></i>
+    <input
+      class="input"
+      type="text"
+      formControlName="q"
+      placeholder="Ex :  ايمان خصيب" />
+  </div>
+
+  <!-- Transliteration preview (inside the same form group) -->
+  <div *ngIf="preview && form.value.translit" class="preview-box">
+    <span class="muted">Suggestion (translittération):</span>
+    <strong>{{ preview }}</strong>
+    <button type="button" class="btn-lite" (click)="usePreview()">Utiliser</button>
+  </div>
+
+  <!-- Toggle row (also inside the same form group) -->
+  <div class="toggle-row">
+    <label class="switch">
+      <input type="checkbox" formControlName="translit" (change)="onToggleTranslit()" />
+      <span class="slider"></span>
+    </label>
+    <span class="toggle-text">
+      Activer la Translittération&nbsp;&nbsp;🇫🇷 → 🇹🇳
+    </span>
+  </div>
+
+  <button type="submit" class="btn">
+    <span>Rechercher</span>
+  </button>
+</form>
